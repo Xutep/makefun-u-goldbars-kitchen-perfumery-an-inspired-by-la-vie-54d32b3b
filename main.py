@@ -9,6 +9,8 @@ Safety: patch-test 1 spray inside elbow, wait 24 hours; do not use if red or itc
 
 
 def main():
+    # Gate is 1-800 characters; keep a margin and fail loudly if edited over.
+    assert 1 <= len(RECIPE) <= 800, len(RECIPE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
